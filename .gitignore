@@ -1,0 +1,16 @@
+# Ignore the virtual environment
+.venv/
+venv/
+env/
+
+# Ignore PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# MediaPipe downloaded model (the script downloads this automatically)
+*.task
