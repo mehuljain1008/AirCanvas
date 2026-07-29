@@ -6,7 +6,7 @@ A real-time computer vision desktop application that tracks hand gestures to dra
 * **Virtual Drawing Canvas:** Draw smooth lines on your live webcam feed using just your index finger.
 * **Gesture Color Picker:** Hover over an on-screen palette to switch draw colors or select an eraser — no keyboard needed.
 * **OS-Level Media Control:** Use hand signs to trigger global system shortcuts (Play/Pause, Mute, Next Track) from across the room.
-* **Coordinate Smoothing:** Integrated mathematical smoothing to remove webcam tracking noise and stabilize input rendering.
+* **Coordinate Smoothing:** Integrated mathematical smoothing (exponential moving average) to remove webcam tracking noise and stabilize input rendering.
 * **Standalone Deployment:** Compiled into a lightweight `.exe` using PyInstaller for execution on machines without a Python environment.
 
 ## 🖐️ Gesture Reference
@@ -28,17 +28,31 @@ A palette bar sits along the top of the window with five colors plus an eraser. 
 * **Machine Learning Engine:** Google MediaPipe (Hand Landmarker Tasks API, running in VIDEO mode for smooth frame-to-frame tracking)
 * **OS Integration:** PyAutoGUI
 
+## ⚙️ How It Works
+
+1. The webcam feed (or a phone camera streamed over the local network) is captured frame-by-frame using OpenCV.
+2. Each frame is passed to MediaPipe's Hand Landmarker model, which returns 21 key landmark points on the detected hand.
+3. By comparing the y-coordinates of fingertip landmarks against their corresponding knuckle landmarks, the app determines which fingers are extended.
+4. Specific finger combinations map to specific actions — drawing, clearing the canvas, or sending simulated key presses to control system media.
+5. A cooldown timer prevents a single held gesture from repeatedly firing the same action, and coordinate smoothing reduces jitter for cleaner drawing.
+
 ## 📦 Installation & Setup
 
 1. Clone the repository:
    ```bash
+<<<<<<< HEAD
    git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
    cd YOUR_REPOSITORY_NAME
+=======
+   git clone https://github.com/mehuljain1008/AirCanvas.git
+   cd AirCanvas
+>>>>>>> c26eb6a804678dc8f96daa9640d29de11d152177
    ```
 
 2. Create and activate a virtual environment:
    ```bash
    python -m venv .venv
+<<<<<<< HEAD
    .venv\Scripts\activate
    ```
 
@@ -76,3 +90,39 @@ AirCanvas/
 
 ## 📄 License
 Feel free to specify a license here (e.g. MIT) if you plan to open-source this.
+=======
+   .venv\Scripts\activate      # Windows
+   source .venv/bin/activate   # macOS/Linux
+   ```
+
+3. Install the required dependencies:
+   ```bash
+   pip install opencv-python mediapipe pyautogui numpy
+   ```
+
+4. Run the application:
+   ```bash
+   python air_canvas.py
+   ```
+
+   On Windows, you can also double-click `launch_gestures.bat` to activate the environment and launch the app directly.
+
+   > **Note:** The app expects a camera feed URL (e.g., from an IP camera app on your phone) or your default webcam — update the `cv2.VideoCapture(...)` line in `air_canvas.py` with your own camera source before running.
+
+5. Press `q` at any time to quit the application.
+
+## 📄 Project Files
+| File | Purpose |
+| :--- | :--- |
+| `air_canvas.py` | Main application logic |
+| `hand_landmarker.task` | Pre-trained MediaPipe hand detection model |
+| `launch_gestures.bat` | Windows shortcut to launch the app without a terminal |
+| `air_canvas.spec` | PyInstaller configuration for building a standalone `.exe` |
+
+## 🔮 Future Scope
+This is an active prototype. Planned directions include expanding gesture-based control to smart home devices, exploring accessibility applications for users with limited mobility, and adding support for multi-hand and custom gesture training.
+
+## 👤 Author
+Mehul Jain — B.Tech (AI/ML), Teerthanker Mahaveer University
+[GitHub](https://github.com/mehuljain1008) · [Project Repo](https://github.com/mehuljain1008/AirCanvas)
+>>>>>>> c26eb6a804678dc8f96daa9640d29de11d152177
